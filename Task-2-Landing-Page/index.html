@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Orthopaedic Consultation | OrthoNow</title>
+<meta name="description" content="Get an expert orthopaedic opinion for knee and back pain. Book your consultation at OrthoNow today.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#eef5ff,#fff);color:#1f2937;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:24px}
+.container{max-width:560px;width:100%;background:#fff;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.08);padding:36px}
+.logo{width:72px;height:72px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 18px}
+.badge{display:inline-block;background:#dbeafe;color:#2563eb;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px}
+.hero{text-align:center}
+.hero h1{font-size:2rem;line-height:1.2;margin:18px 0;color:#0f172a}
+.hero p{color:#64748b;margin-bottom:28px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
+.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px;text-align:center}
+.card div{font-size:28px}
+.card h3{font-size:16px;margin:8px 0}
+.card p{font-size:13px;color:#64748b}
+.form-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:24px}
+.form-box h2{text-align:center;margin-bottom:18px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;margin-bottom:4px}
+input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.error{display:none;color:#dc2626;font-size:13px;margin-bottom:10px}
+button{width:100%;padding:16px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+button:hover{background:#1d4ed8}
+button:disabled{opacity:.7}
+.privacy{text-align:center;font-size:12px;color:#64748b;margin-top:12px}
+.thankyou{display:none;text-align:center;padding:30px 10px}
+.thankyou .check{font-size:64px}
+.thankyou h2{color:#16a34a;margin:12px 0}
+@media(max-width:600px){.container{padding:24px}.trust{grid-template-columns:1fr}.hero h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="hero">
+<div class="logo">🏥</div>
+<span class="badge">Trusted Orthopaedic Care</span>
+<h1>Get an Expert Orthopaedic Opinion for Knee &amp; Back Pain</h1>
+<p>Book your consultation with experienced orthopaedic specialists across <strong>9 clinics</strong> in Bengaluru, Hyderabad and Chennai.</p>
+</div>
+
+<div class="trust">
+<div class="card"><div>🏥</div><h3>9 Clinics</h3><p>Across 3 Cities</p></div>
+<div class="card"><div>👨‍⚕️</div><h3>Experts</h3><p>Orthopaedic Specialists</p></div>
+<div class="card"><div>📅</div><h3>Easy Booking</h3><p>Quick Consultation</p></div>
+</div>
+
+<div class="form-box">
+<h2>Book Consultation</h2>
+<form id="consultationForm">
+<label for="name">Full Name</label>
+<input id="name" type="text" placeholder="Enter your full name">
+<div id="nameError" class="error">Please enter your name.</div>
+
+<label for="phone">Phone Number</label>
+<input id="phone" type="tel" maxlength="10" placeholder="Enter your 10-digit mobile number">
+<div id="phoneError" class="error">Please enter a valid 10-digit mobile number.</div>
+
+<button id="submitBtn" type="submit">Book My Consultation →</button>
+<div class="privacy">🔒 Your information is secure and will only be used to contact you regarding your consultation.</div>
+</form>
+</div>
+
+<div class="thankyou" id="thankyou">
+<div class="check">✅</div>
+<h2>Appointment Request Received!</h2>
+<p>Thank you for contacting OrthoNow. Our care coordinator will contact you shortly.</p>
+<button onclick="location.reload()">Book Another Consultation</button>
+</div>
+</div>
+
+<script>
+window.dataLayer=window.dataLayer||[];
+const form=document.getElementById("consultationForm");
+const btn=document.getElementById("submitBtn");
+const thank=document.getElementById("thankyou");
+const nameInput=document.getElementById("name");
+const phoneInput=document.getElementById("phone");
+const nameError=document.getElementById("nameError");
+const phoneError=document.getElementById("phoneError");
+
+function validate(){
+ let ok=true;
+ if(nameInput.value.trim()===""){nameError.style.display="block";ok=false;}else{nameError.style.display="none";}
+ if(!/^[6-9]\d{9}$/.test(phoneInput.value.trim())){phoneError.style.display="block";ok=false;}else{phoneError.style.display="none";}
+ return ok;
+}
+
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!validate()) return;
+ btn.disabled=true;
+ btn.textContent="Submitting...";
+ setTimeout(()=>{
+ window.dataLayer.push({
+    event: "consultation_form_submitted",
+    patient_name: name,
+    phone_number: phone,
+    clinic_preference: "Not Provided",
+    source: "Google Ads - Consultation Landing Page"
+});
+  console.log("dataLayer:",window.dataLayer);
+  form.style.display="none";
+  thank.style.display="block";
+ },1000);
+});
+</script>
+</body>
+</html>
